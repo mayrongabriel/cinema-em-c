@@ -11,6 +11,7 @@ void vendarapida (char mapa[][LUGARES]);
 void cancelavenda (char mapa[][LUGARES]);
 void manutencao (char mapa[][LUGARES]);
 void relatorio (char mapa[][LUGARES]);
+void finaliza (char mapa[][LUGARES]);
 
 int main(void) {
     char mapa[FILAS][LUGARES];
@@ -41,7 +42,7 @@ int main(void) {
 				relatorio(mapa);
 				break;
 			case 7:
-				printf("\nEM DESENVOLVIMENTO\n\n");
+				finaliza(mapa);
 				break;
 			default:
 				printf("\nESCOLHA INVALIDA. TENTE NOVAMENTE.\n\n");
@@ -349,5 +350,24 @@ void relatorio (char mapa[][LUGARES]) {
 		printf("Poltronas livres na fila %c: %d\n", 'A' + i, livre_fila[i]);
 	}
 	printf("Fileira com mais poltronas livres: fila %c\n", 'A' + maior);
-		printf("====================\n\n");
+	printf("====================\n\n");
+}
+
+void finaliza (char mapa[][LUGARES]) {
+	char escolha;
+
+	while (1) {
+		printf("Tem certeza que deseja finalizar? [y/n] ");
+		scanf(" %c", &escolha);
+
+		if (escolha == 'y' || escolha == 'Y' || escolha == 'n' || escolha == 'N')
+			break;
+	}
+
+	if (escolha == 'y' || escolha == 'Y') {
+		resetarmapa(mapa);
+		exibirmapa(mapa);
+		printf("=R E I N I C I A D O\n");
+		printf("====================\n");
+	}
 }
