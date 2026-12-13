@@ -10,6 +10,7 @@ void venda (char mapa[][LUGARES]);
 void vendarapida (char mapa[][LUGARES]);
 void cancelavenda (char mapa[][LUGARES]);
 void manutencao (char mapa[][LUGARES]);
+void relatorio (char mapa[][LUGARES]);
 
 int main(void) {
     char mapa[FILAS][LUGARES];
@@ -37,7 +38,7 @@ int main(void) {
 				manutencao(mapa);
 				break;
 			case 6:
-				printf("\nEM DESENVOLVIMENTO\n\n");
+				relatorio(mapa);
 				break;
 			case 7:
 				printf("\nEM DESENVOLVIMENTO\n\n");
@@ -308,4 +309,45 @@ void manutencao (char mapa[][LUGARES]) {
 			printf("============================\n\n");
 			break;
 	}
+}
+
+void relatorio (char mapa[][LUGARES]) {
+	int i, j, qtd_ocupada = 0, qtd_livre = 0, qtd_manutencao = 0;
+	
+	int livre_fila[FILAS];
+	for (i = 0; i < FILAS; i++)
+		livre_fila[i] = 0;
+
+	for (i = 0; i < FILAS; i++) {
+		for (j = 0; j < LUGARES; j++) {
+			if (mapa[i][j] == 'X')
+				qtd_ocupada++;
+			if (mapa[i][j] == 'L') {
+				qtd_livre++;
+				livre_fila[i]++;
+			}
+			if (mapa[i][j] == 'M')
+				qtd_manutencao++;
+		}
+	}
+	int ocupacao = qtd_livre - qtd_manutencao;
+
+	int maior = 0;
+	for (i = 1; i < FILAS; i++) {
+		if (livre_fila[i] > livre_fila[maior])
+			maior = i;
+	}
+
+	exibirmapa(mapa);
+	printf("=R E L A T O R I O =\n");
+	printf("====================\n");
+	printf("Poltronas ocupadas: %d\n", qtd_ocupada);
+	printf("Poltronas livres: %d\n", qtd_livre);
+	printf("Poltronas em manutencao: %d\n", qtd_manutencao);
+	printf("Taxa de ocupacao: %d\n", ocupacao);
+	for (i = 0; i < FILAS; i++) {
+		printf("Poltronas livres na fila %c: %d\n", 'A' + i, livre_fila[i]);
+	}
+	printf("Fileira com mais poltronas livres: fila %c\n", 'A' + maior);
+		printf("====================\n\n");
 }
