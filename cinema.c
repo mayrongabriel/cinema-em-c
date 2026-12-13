@@ -9,6 +9,7 @@ void exibirmapa (char mapa[][LUGARES]);
 void venda (char mapa[][LUGARES]);
 void vendarapida (char mapa[][LUGARES]);
 void cancelavenda (char mapa[][LUGARES]);
+void manutencao (char mapa[][LUGARES]);
 
 int main(void) {
     char mapa[FILAS][LUGARES];
@@ -33,7 +34,7 @@ int main(void) {
 				cancelavenda(mapa);
 				break;
 			case 5:
-				printf("\nEM DESENVOLVIMENTO\n\n");
+				manutencao(mapa);
 				break;
 			case 6:
 				printf("\nEM DESENVOLVIMENTO\n\n");
@@ -243,6 +244,67 @@ char a, a2;
 		case 'M':
 			printf("============================\n");
 			printf("Cadeira em manuntencao!\n");
+			printf("============================\n\n");
+			break;
+	}
+}
+
+void manutencao (char mapa[][LUGARES]) {
+	char a, a2;
+	int b;
+	exibirmapa(mapa);
+	printf("=M A N U T E N C A O\n");
+	printf("====================\n");
+
+	while (1) {
+		printf("FILEIRA [A-%c]: ", 'A' + FILAS - 1);
+		scanf(" %c", &a);
+
+		if (a >= 'a' && a <= 'a' + FILAS - 1) {
+			a2 = a - 'a' + 'A';
+			a = a - 'a';
+			break;
+		}
+
+		if (a >= 'A' && a <= 'A' + FILAS - 1) {
+			a2 = a;
+			a = a - 'A';
+			break;
+		}
+
+		printf("============================\n");
+		printf("Fileira invalida!\n");
+		printf("============================\n");
+	}
+
+	while (1) {
+		printf("COLUNA [1-%d]: ", LUGARES);
+		scanf("%d", &b);
+		if (b >= 1 && b <= LUGARES) {
+			b--;
+			break;
+		}
+		printf("============================\n");
+		printf("Coluna invalida!\n");
+		printf("============================\n");		
+	}
+
+	switch (mapa[a][b]) {
+		case 'L':
+			mapa[a][b] = 'M';
+			printf("============================\n");
+			printf("Cadeira [%c][%d] agora esta em manuntencao!\n", a2, b + 1);
+			printf("============================\n\n");
+			break;
+		case 'X':
+			mapa[a][b] = 'M';
+			printf("============================\n");
+			printf("Esta cadeira esta ocupada!\n");
+			printf("============================\n\n");
+			break;
+		case 'M':
+			printf("============================\n");
+			printf("Cadeira [%c][%d] liberada!\n", a2, b + 1);
 			printf("============================\n\n");
 			break;
 	}

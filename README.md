@@ -57,8 +57,7 @@ Recuse, com mensagem específica para cada caso: fila inválida, número fora do
 
 4. **CANCELAR VENDA:** Leia fila e poltrona e marque a poltrona como livre.
 
-5. **MANUTENÇÃO:** Alterna o estado de uma poltrona entre livre e em manutenção. Uma poltrona
-ocupada não pode entrar em manutenção antes do cancelamento da venda.
+5. **MANUTENÇÃO:** Alterna o estado de uma poltrona entre livre e em manutenção. Uma poltrona ocupada não pode entrar em manutenção antes do cancelamento da venda.
 
 6. **RELATÓRIO:** Informe o total de poltronas ocupadas, livres e em manutenção. A taxa de ocupação, calculada sobre as poltronas disponíveis (total da sala menos as em manutenção). A quantidade de poltronas livres em cada fila. A fila com o maior número de poltronas livres.
 
