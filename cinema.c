@@ -8,6 +8,7 @@ void resetarmapa (char mapa[][LUGARES]);
 void exibirmapa (char mapa[][LUGARES]);
 void venda (char mapa[][LUGARES]);
 void vendarapida (char mapa[][LUGARES]);
+void cancelavenda (char mapa[][LUGARES]);
 
 int main(void) {
     char mapa[FILAS][LUGARES];
@@ -29,7 +30,7 @@ int main(void) {
 				vendarapida(mapa);
 				break;
 			case 4:
-				printf("\nEM DESENVOLVIMENTO\n\n");
+				cancelavenda(mapa);
 				break;
 			case 5:
 				printf("\nEM DESENVOLVIMENTO\n\n");
@@ -96,53 +97,69 @@ void exibirmapa (char mapa[][LUGARES]) {
         }
     printf("\n");
     }
-    printf("\nL = Livre\nX = Ocupado\nM = Manuntencao\n====================\n");
+    printf("\nL = Livre\n");
+	printf("X = Ocupado\n");
+	printf("M = Manuntencao\n");
+	printf("====================\n");
 }
 
 void venda (char mapa[][LUGARES]) {
-	char a;
-	int b, valida = 0;
-
+	char a, a2;
+	int b;
 	exibirmapa(mapa);
+	printf("==== V E N D A =====\n");
+	printf("====================\n");
 
-	printf("==== V E N D A =====\n====================\nFILEIRA [A-E]: ");
-	scanf(" %c", &a);
+	while (1) {
+		printf("FILEIRA [A-%c]: ", 'A' + FILAS - 1);
+		scanf(" %c", &a);
 
-	if (a >= 'a' && a <= 'z') {
-		a = a - 'a';
-		valida = 1;
-	} else if (a >= 'A' && a <= 'Z') {
-		a = a - 'A';
-		valida = 1;
-	}
-
-	if (valida) {
-		printf("COLUNA [1-9]: ");
-			scanf("%d", &b);
-			b--;
-
-		switch (mapa[a][b]) {
-			case 'L':
-				mapa[a][b] = 'X';
-				printf("============================\n");
-				printf("Cadeira vendida com sucesso!\n");
-				printf("============================\n\n");
-				break;
-			case 'X':
-				printf("============================\n");
-				printf("Cadeira ocupada!\n");
-				printf("============================\n\n");
-				break;
-			case 'M':
-				printf("============================\n");
-				printf("Cadeira em manuntencao!\n");
-				printf("============================\n\n");
-				break;
+		if (a >= 'a' && a <= 'a' + FILAS - 1) {
+			a2 = a - 'a' + 'A';
+			a = a - 'a';
+			break;
 		}
-	} else {
+
+		if (a >= 'A' && a <= 'A' + FILAS - 1) {
+			a2 = a;
+			a = a - 'A';
+			break;
+		}
+
 		printf("============================\n");
 		printf("Fileira invalida!\n");
-		printf("============================\n\n");
+		printf("============================\n");
+	}
+
+	while (1) {
+		printf("COLUNA [1-%d]: ", LUGARES);
+		scanf("%d", &b);
+		if (b >= 1 && b <= LUGARES) {
+			b--;
+			break;
+		}
+		printf("============================\n");
+		printf("Coluna invalida!\n");
+		printf("============================\n");		
+	}
+
+	switch (mapa[a][b]) {
+		case 'L':
+			mapa[a][b] = 'X';
+			printf("============================\n");
+			printf("Cadeira [%c][%d] vendida com sucesso!\n", a2, b + 1);
+			printf("============================\n\n");
+			break;
+		case 'X':
+			printf("============================\n");
+			printf("Cadeira ocupada!\n");
+			printf("============================\n\n");
+			break;
+		case 'M':
+			printf("============================\n");
+			printf("Cadeira em manuntencao!\n");
+			printf("============================\n\n");
+			break;
 	}
 }
 
@@ -160,8 +177,73 @@ void vendarapida (char mapa[][LUGARES]) {
 	}
 
 	if (vendido) {
-		printf("\n==========================\nVENDA RAPIDA CONCLUIDA\nCADEIRA RESERVADA: [%c][%d]\n==========================\n\n", 'A' + i - 1, j + 1);
+		printf("\n==========================\n");
+		printf("VENDA RAPIDA CONCLUIDA\n");
+		printf("CADEIRA RESERVADA: [%c][%d]\n", 'A' + i - 1, j + 1);
+		printf("==========================\n\n");
 	} else {
-		printf("\n==========================\nNENHUMA CADEIRA DISPONIVEL!\n==========================\n\n");
+		printf("\n==========================\n");
+		printf("NENHUMA CADEIRA DISPONIVEL!\n");
+		printf("==========================\n\n");
+	}
+}
+
+void cancelavenda (char mapa[][LUGARES]) {
+char a, a2;
+	int b;
+	exibirmapa(mapa);
+	printf("==== V E N D A =====\n");
+	printf("====================\n");
+
+	while (1) {
+		printf("FILEIRA [A-%c]: ", 'A' + FILAS - 1);
+		scanf(" %c", &a);
+
+		if (a >= 'a' && a <= 'a' + FILAS - 1) {
+			a2 = a - 'a' + 'A';
+			a = a - 'a';
+			break;
+		}
+
+		if (a >= 'A' && a <= 'A' + FILAS - 1) {
+			a2 = a;
+			a = a - 'A';
+			break;
+		}
+
+		printf("============================\n");
+		printf("Fileira invalida!\n");
+		printf("============================\n");
+	}
+
+	while (1) {
+		printf("COLUNA [1-%d]: ", LUGARES);
+		scanf("%d", &b);
+		if (b >= 1 && b <= LUGARES) {
+			b--;
+			break;
+		}
+		printf("============================\n");
+		printf("Coluna invalida!\n");
+		printf("============================\n");		
+	}
+
+	switch (mapa[a][b]) {
+		case 'L':
+			printf("============================\n");
+			printf("Essa cadeira nao foi vendida ainda!\n");
+			printf("============================\n\n");
+			break;
+		case 'X':
+			mapa[a][b] = 'L';
+			printf("============================\n");
+			printf("Cadeira [%c][%d] cancelada!\n", a2, b + 1);
+			printf("============================\n\n");
+			break;
+		case 'M':
+			printf("============================\n");
+			printf("Cadeira em manuntencao!\n");
+			printf("============================\n\n");
+			break;
 	}
 }

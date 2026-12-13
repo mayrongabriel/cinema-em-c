@@ -60,8 +60,7 @@ Recuse, com mensagem específica para cada caso: fila inválida, número fora do
 5. **MANUTENÇÃO:** Alterna o estado de uma poltrona entre livre e em manutenção. Uma poltrona
 ocupada não pode entrar em manutenção antes do cancelamento da venda.
 
-6. **RELATÓRIO:** Informe o total de poltronas ocupadas, livres e em manutenção. A taxa de ocupação, calculada sobre as poltronas disponíveis (total da sala menos as em
-manutenção). A quantidade de poltronas livres em cada fila. A fila com o maior número de poltronas livres.
+6. **RELATÓRIO:** Informe o total de poltronas ocupadas, livres e em manutenção. A taxa de ocupação, calculada sobre as poltronas disponíveis (total da sala menos as em manutenção). A quantidade de poltronas livres em cada fila. A fila com o maior número de poltronas livres.
 
 7. **REGISTRAR FINAL DE SESSÃO:** Encerra a sessão atual e prepara a sala para a próxima: todas as poltronas ocupadas voltam ao estado livre. As poltronas em manutenção permanecem em manutenção.
 
